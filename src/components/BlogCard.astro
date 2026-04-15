@@ -1,0 +1,45 @@
+---
+import type { BlogPost } from "../data/blog";
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="group grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-0 border-b border-gray-100 py-10 first:pt-0">
+  <!-- Image -->
+  <a href={`/blog/${post.slug}`} class="block overflow-hidden aspect-[16/9] md:aspect-auto bg-gray-100 md:mr-10">
+    <img
+      src={post.image}
+      alt={post.title}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
+  </a>
+
+  <!-- Content -->
+  <div class="flex flex-col justify-center pt-6 md:pt-0">
+    <div class="flex items-center gap-3 text-xs text-gray-400 font-medium mb-3">
+      <time datetime={post.date}>{post.date}</time>
+      <span>&middot;</span>
+      <span>{post.readTime}</span>
+    </div>
+    <h2 class="text-xl md:text-2xl font-bold text-gray-900 leading-snug mb-3 group-hover:text-gray-600 transition-colors">
+      <a href={`/blog/${post.slug}`}>{post.title}</a>
+    </h2>
+    <p class="text-sm text-gray-500 leading-relaxed mb-5">
+      {post.excerpt}
+    </p>
+    <a
+      href={`/blog/${post.slug}`}
+      class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-gray-900 hover:text-gray-500 transition-colors"
+    >
+      Read Article
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg>
+    </a>
+  </div>
+</article>

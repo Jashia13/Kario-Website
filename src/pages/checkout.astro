@@ -1,0 +1,393 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Checkout — KARIO"
+  description="Complete your KARIO order."
+>
+  <div class="max-w-6xl mx-auto px-6 py-10 md:py-16">
+
+    <!-- Header -->
+    <div class="mb-10">
+      <a
+        href="/shop"
+        class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-gray-400 hover:text-gray-900 transition-colors mb-6"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+        Back to Shop
+      </a>
+      <h1
+        class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight"
+        style="font-family: 'Libre Baskerville', Georgia, serif;"
+      >
+        KARIO
+      </h1>
+      <p class="text-sm text-gray-400 mt-1">Secure Checkout</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-12 lg:gap-16 items-start">
+
+      <!-- LEFT: Forms -->
+      <form id="checkout-form" class="flex flex-col gap-10" novalidate>
+
+        <!-- Contact -->
+        <fieldset class="flex flex-col gap-4">
+          <legend class="text-xs font-bold tracking-widest uppercase text-gray-900 mb-2">Contact Information</legend>
+          <div>
+            <label for="email" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Email address *</label>
+            <input id="email" name="email" type="email" required autocomplete="email"
+              placeholder="you@email.com"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors" />
+          </div>
+          <div>
+            <label for="phone" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel"
+              placeholder="+44 7700 000000"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors" />
+          </div>
+        </fieldset>
+
+        <!-- Shipping -->
+        <fieldset class="flex flex-col gap-4">
+          <legend class="text-xs font-bold tracking-widest uppercase text-gray-900 mb-2">Shipping Address</legend>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="first-name" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">First name *</label>
+              <input id="first-name" name="first_name" type="text" required autocomplete="given-name"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 transition-colors" />
+            </div>
+            <div>
+              <label for="last-name" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Last name *</label>
+              <input id="last-name" name="last_name" type="text" required autocomplete="family-name"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 transition-colors" />
+            </div>
+          </div>
+          <div>
+            <label for="address" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Address *</label>
+            <input id="address" name="address" type="text" required autocomplete="street-address"
+              placeholder="Street address"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors" />
+          </div>
+          <div>
+            <label for="address2" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Apartment, suite, etc.</label>
+            <input id="address2" name="address2" type="text" autocomplete="address-line2"
+              placeholder="Optional"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="city" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">City *</label>
+              <input id="city" name="city" type="text" required autocomplete="address-level2"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 transition-colors" />
+            </div>
+            <div>
+              <label for="postcode" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Postcode *</label>
+              <input id="postcode" name="postcode" type="text" required autocomplete="postal-code"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 transition-colors" />
+            </div>
+          </div>
+          <div>
+            <label for="country" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Country *</label>
+            <select id="country" name="country" required autocomplete="country"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 transition-colors bg-white appearance-none">
+              <option value="GB" selected>United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+              <option value="NL">Netherlands</option>
+              <option value="AU">Australia</option>
+              <option value="CA">Canada</option>
+              <option value="IE">Ireland</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Shipping method -->
+        <fieldset class="flex flex-col gap-3">
+          <legend class="text-xs font-bold tracking-widest uppercase text-gray-900 mb-2">Shipping Method</legend>
+          <label class="flex items-center justify-between border border-gray-900 px-4 py-4 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="shipping" value="standard" checked class="accent-gray-900" />
+              <div>
+                <p class="text-sm font-semibold text-gray-900">Standard Delivery</p>
+                <p class="text-xs text-gray-500">3–5 working days</p>
+              </div>
+            </div>
+            <span class="text-sm font-semibold text-gray-900">£3.99</span>
+          </label>
+          <label class="flex items-center justify-between border border-gray-200 px-4 py-4 cursor-pointer hover:border-gray-400 transition-colors">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="shipping" value="express" class="accent-gray-900" />
+              <div>
+                <p class="text-sm font-semibold text-gray-900">Express Delivery</p>
+                <p class="text-xs text-gray-500">Next working day</p>
+              </div>
+            </div>
+            <span class="text-sm font-semibold text-gray-900">£7.99</span>
+          </label>
+        </fieldset>
+
+        <!-- Payment -->
+        <fieldset class="flex flex-col gap-4">
+          <legend class="text-xs font-bold tracking-widest uppercase text-gray-900 mb-2">Payment Details</legend>
+
+          <!-- Card icons -->
+          <div class="flex items-center gap-2 mb-1">
+            {["VISA", "MC", "AMEX"].map(brand => (
+              <span class="text-[10px] font-bold border border-gray-200 px-2 py-1 text-gray-400 tracking-wider">{brand}</span>
+            ))}
+            <span class="text-xs text-gray-400 ml-1">and more</span>
+          </div>
+
+          <div>
+            <label for="card-number" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Card number *</label>
+            <input id="card-number" name="card_number" type="text" required
+              placeholder="1234 5678 9012 3456"
+              maxlength="19"
+              inputmode="numeric"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors font-mono tracking-widest" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="expiry" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Expiry date *</label>
+              <input id="expiry" name="expiry" type="text" required
+                placeholder="MM / YY"
+                maxlength="7"
+                inputmode="numeric"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors font-mono" />
+            </div>
+            <div>
+              <label for="cvv" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Security code *</label>
+              <input id="cvv" name="cvv" type="text" required
+                placeholder="CVV"
+                maxlength="4"
+                inputmode="numeric"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors font-mono" />
+            </div>
+          </div>
+          <div>
+            <label for="name-on-card" class="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">Name on card *</label>
+            <input id="name-on-card" name="name_on_card" type="text" required autocomplete="cc-name"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 transition-colors" />
+          </div>
+        </fieldset>
+
+        <!-- Error message -->
+        <p id="form-error" class="hidden text-sm text-red-600 font-medium"></p>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          id="place-order-btn"
+          class="w-full bg-gray-900 text-white py-4 text-sm font-semibold tracking-widest uppercase hover:bg-gray-700 transition-colors"
+        >
+          Place Order
+        </button>
+
+        <p class="text-xs text-gray-400 text-center leading-relaxed">
+          By placing your order you agree to our terms and conditions. Your card details are processed securely and never stored.
+        </p>
+      </form>
+
+      <!-- RIGHT: Order summary -->
+      <aside class="lg:sticky lg:top-24 flex flex-col gap-6">
+        <div class="border border-gray-100 p-6">
+          <h2 class="text-xs font-bold tracking-widest uppercase text-gray-900 mb-5">Order Summary</h2>
+
+          <!-- Items list -->
+          <div id="summary-items" class="flex flex-col gap-4 mb-5 border-b border-gray-100 pb-5">
+            <p class="text-sm text-gray-400">Loading your cart...</p>
+          </div>
+
+          <!-- Totals -->
+          <div class="flex flex-col gap-2 text-sm mb-5">
+            <div class="flex justify-between text-gray-500">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">£0.00</span>
+            </div>
+            <div class="flex justify-between text-gray-500">
+              <span>Shipping</span>
+              <span id="summary-shipping">£3.99</span>
+            </div>
+            <div class="flex justify-between font-bold text-gray-900 pt-2 border-t border-gray-100 mt-1">
+              <span>Total</span>
+              <span id="summary-total">£3.99</span>
+            </div>
+          </div>
+
+          <!-- Empty cart warning -->
+          <div id="empty-cart-warning" class="hidden text-xs text-gray-400 bg-gray-50 px-4 py-3">
+            Your cart is empty. <a href="/shop" class="underline text-gray-900">Return to shop</a>.
+          </div>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="flex flex-col gap-3">
+          {[
+            { icon: "🔒", text: "Secure 256-bit SSL encryption" },
+            { icon: "↩", text: "Free returns within 30 days" },
+            { icon: "📦", text: "Dispatched within 1–2 working days" },
+          ].map(({ icon, text }) => (
+            <div class="flex items-center gap-3 text-xs text-gray-500">
+              <span class="text-base">{icon}</span>
+              <span>{text}</span>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Order confirmed modal -->
+  <div
+    id="order-confirmed"
+    class="hidden fixed inset-0 bg-white z-50 flex items-center justify-center px-6"
+  >
+    <div class="max-w-md text-center">
+      <div class="w-14 h-14 bg-gray-900 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-900 mb-3" style="font-family: 'Libre Baskerville', Georgia, serif;">Order Confirmed</h2>
+      <p class="text-sm text-gray-500 leading-relaxed mb-8">
+        Thank you for your order. A confirmation has been sent to your email. We'll be in touch once your items are on their way.
+      </p>
+      <a
+        href="/"
+        class="inline-block bg-gray-900 text-white px-8 py-3.5 text-sm font-semibold tracking-widest uppercase hover:bg-gray-700 transition-colors"
+      >
+        Back to Home
+      </a>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  interface CartItem {
+    id: string;
+    name: string;
+    price: number;
+    salePrice?: number;
+    image: string;
+    quantity: number;
+  }
+
+  const STORAGE_KEY = "kario-cart";
+
+  function getCart(): CartItem[] {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    catch { return []; }
+  }
+
+  function effectivePrice(item: CartItem) {
+    return item.salePrice ?? item.price;
+  }
+
+  // ── Render order summary ────────────────────────────────────────────────────
+  let shippingCost = 3.99;
+
+  function renderSummary() {
+    const cart = getCart();
+    const itemsEl = document.getElementById("summary-items")!;
+    const subtotalEl = document.getElementById("summary-subtotal")!;
+    const totalEl = document.getElementById("summary-total")!;
+    const emptyEl = document.getElementById("empty-cart-warning")!;
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<p class="text-sm text-gray-400">No items in cart.</p>';
+      emptyEl.classList.remove("hidden");
+      subtotalEl.textContent = "£0.00";
+      totalEl.textContent = `£${shippingCost.toFixed(2)}`;
+      return;
+    }
+
+    emptyEl.classList.add("hidden");
+
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="flex items-start gap-3">
+        <div class="relative w-14 h-16 bg-gray-100 overflow-hidden flex-shrink-0">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
+          <span class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-gray-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">${item.quantity}</span>
+        </div>
+        <div class="flex-1 flex justify-between gap-2">
+          <p class="text-xs text-gray-700 leading-snug font-medium">${item.name}</p>
+          <p class="text-xs font-semibold text-gray-900 whitespace-nowrap">£${(effectivePrice(item) * item.quantity).toFixed(2)}</p>
+        </div>
+      </div>
+    `).join("");
+
+    const subtotal = cart.reduce((sum, i) => sum + effectivePrice(i) * i.quantity, 0);
+    subtotalEl.textContent = `£${subtotal.toFixed(2)}`;
+    totalEl.textContent = `£${(subtotal + shippingCost).toFixed(2)}`;
+  }
+
+  // ── Shipping method switch ──────────────────────────────────────────────────
+  document.querySelectorAll<HTMLInputElement>('input[name="shipping"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+      shippingCost = radio.value === "express" ? 7.99 : 3.99;
+      document.getElementById("summary-shipping")!.textContent = `£${shippingCost.toFixed(2)}`;
+      renderSummary();
+    });
+  });
+
+  // ── Card number formatting ─────────────────────────────────────────────────
+  document.getElementById("card-number")?.addEventListener("input", (e) => {
+    const el = e.target as HTMLInputElement;
+    el.value = el.value.replace(/\D/g, "").replace(/(.{4})/g, "$1 ").trim().slice(0, 19);
+  });
+
+  document.getElementById("expiry")?.addEventListener("input", (e) => {
+    const el = e.target as HTMLInputElement;
+    const v = el.value.replace(/\D/g, "").slice(0, 4);
+    el.value = v.length > 2 ? `${v.slice(0, 2)} / ${v.slice(2)}` : v;
+  });
+
+  document.getElementById("cvv")?.addEventListener("input", (e) => {
+    const el = e.target as HTMLInputElement;
+    el.value = el.value.replace(/\D/g, "").slice(0, 4);
+  });
+
+  // ── Form submit ─────────────────────────────────────────────────────────────
+  document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const errorEl = document.getElementById("form-error")!;
+    const btn = document.getElementById("place-order-btn") as HTMLButtonElement;
+
+    if (getCart().length === 0) {
+      errorEl.textContent = "Your cart is empty. Add items before placing an order.";
+      errorEl.classList.remove("hidden");
+      return;
+    }
+
+    if (!form.checkValidity()) {
+      errorEl.textContent = "Please fill in all required fields.";
+      errorEl.classList.remove("hidden");
+      form.reportValidity();
+      return;
+    }
+
+    errorEl.classList.add("hidden");
+    btn.textContent = "Processing...";
+    btn.disabled = true;
+
+    // Simulate processing delay then show confirmation
+    setTimeout(() => {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("order-confirmed")!.classList.remove("hidden");
+      // Update cart badge
+      document.querySelectorAll<HTMLElement>(".cart-count").forEach(el => {
+        el.textContent = "0";
+        el.classList.add("hidden");
+      });
+    }, 1400);
+  });
+
+  // ── Init ───────────────────────────────────────────────────────────────────
+  renderSummary();
+</script>

@@ -1,0 +1,219 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="About — KARIO"
+  description="KARIO started with a simple idea: style should feel easy. Clean designs, good fits, and pieces you can wear every day."
+>
+  <!-- Page Header -->
+  <section class="relative bg-gray-900 text-white overflow-hidden min-h-[45vh] md:min-h-[60vh] flex items-end">
+    <div class="absolute inset-0">
+      <img
+        src="/images/about/about-hero.webp"
+        alt="KARIO — Who We Are"
+        class="w-full h-full object-cover object-[center_20%] md:object-top"
+      />
+      <div class="absolute inset-0 bg-gray-900/40 md:bg-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-900/95 via-gray-900/60 to-gray-900/10"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-6 py-10 md:py-24 w-full">
+      <p class="text-xs font-semibold tracking-widest uppercase text-gray-400 mb-3 md:mb-4">
+        Our Story
+      </p>
+      <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight">Who We Are</h1>
+    </div>
+  </section>
+
+  <!-- About Main -->
+  <section class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        <!-- Text -->
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 leading-snug">
+            Simple style.<br />Started with an honest idea.
+          </h2>
+          <div class="flex flex-col gap-5 text-sm text-gray-600 leading-relaxed">
+            <p>
+              KARIO started with a simple idea: style should feel easy. There's too
+              much noise in fashion. Trends come and go, but most of it doesn't
+              last — and most of it isn't meant to.
+            </p>
+            <p>
+              We wanted to focus on the basics done properly. Clean designs, good
+              fits, and pieces you can wear every day without thinking twice.
+              Nothing complicated, nothing overdesigned.
+            </p>
+            <p>
+              Everything we make is built to feel right — comfortable, modern, and
+              simple enough to work anywhere. We're not trying to say anything loud.
+              Just building something real that people actually want to wear.
+            </p>
+          </div>
+        </div>
+
+        <!-- About image -->
+        <div class="aspect-[4/5] overflow-hidden bg-gray-100 mb-8">
+          <img
+            src="/images/about/about-content.webp"
+            alt="KARIO brand"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+
+        <!-- Values grid -->
+        <div class="flex flex-col gap-6">
+          {[
+            {
+              label: "Fit First",
+              description:
+                "We design around the wearer. If it doesn't sit right, it doesn't ship.",
+            },
+            {
+              label: "Less, Better",
+              description:
+                "A small collection done properly beats a large one done carelessly.",
+            },
+            {
+              label: "Everyday Wearability",
+              description:
+                "Clothes that actually get worn. Made for real life, not a photoshoot.",
+            },
+            {
+              label: "Straightforward Pricing",
+              description:
+                "Good quality at fair prices. No brand inflation, no gimmicks.",
+            },
+          ].map((v) => (
+            <div class="border-l-2 border-gray-900 pl-5">
+              <p class="text-sm font-bold text-gray-900 mb-1">{v.label}</p>
+              <p class="text-sm text-gray-500 leading-relaxed">{v.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand statement -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <blockquote class="max-w-2xl mx-auto text-center">
+        <p class="text-2xl md:text-3xl font-bold text-gray-900 leading-snug mb-6">
+          "We're not trying to overdo it. Just building something real that people
+          actually want to wear."
+        </p>
+        <p class="text-sm text-gray-400 tracking-widest uppercase font-semibold">— KARIO</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-3xl mx-auto">
+        <!-- Info -->
+        <div>
+          <p class="text-xs font-semibold tracking-widest uppercase text-gray-400 mb-5">
+            Contact
+          </p>
+          <h2 class="text-3xl font-bold text-gray-900 leading-tight mb-4">
+            Got a question?<br />Get in touch.
+          </h2>
+          <p class="text-sm text-gray-500 leading-relaxed mb-8">
+            We're happy to help with anything — sizing advice, order queries, or
+            just a general question about the brand.
+          </p>
+          <ul class="flex flex-col gap-3 text-sm text-gray-600">
+            <li>213 Gold Street, London</li>
+            <li>
+              <a href="mailto:kariosupport@gmail.com" class="hover:text-gray-900 transition-colors">
+                kariosupport@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+0200948538321" class="hover:text-gray-900 transition-colors">
+                020 0948 5383
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Form -->
+        <form class="flex flex-col gap-4" action="#" method="POST">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="first-name" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+                First Name *
+              </label>
+              <input
+                id="first-name"
+                type="text"
+                name="first_name"
+                required
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+              />
+            </div>
+            <div>
+              <label for="last-name" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+                Last Name *
+              </label>
+              <input
+                id="last-name"
+                type="text"
+                name="last_name"
+                required
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+              />
+            </div>
+          </div>
+          <div>
+            <label for="about-email" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+              Email *
+            </label>
+            <input
+              id="about-email"
+              type="email"
+              name="email"
+              required
+              placeholder="your@email.com"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+            />
+          </div>
+          <div>
+            <label for="about-subject" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+              Subject
+            </label>
+            <input
+              id="about-subject"
+              type="text"
+              name="subject"
+              placeholder="What's this about?"
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+            />
+          </div>
+          <div>
+            <label for="about-message" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+              Message *
+            </label>
+            <textarea
+              id="about-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Your message..."
+              class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors resize-none"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-gray-900 text-white py-3.5 text-sm font-semibold tracking-widest uppercase hover:bg-gray-700 transition-colors"
+          >
+            Submit
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>

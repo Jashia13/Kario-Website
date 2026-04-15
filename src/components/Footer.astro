@@ -1,0 +1,67 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-gray-900 text-white">
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <!-- Brand -->
+      <div>
+        <p class="text-xl font-bold tracking-widest mb-3" style="font-family: 'Libre Baskerville', Georgia, serif; letter-spacing: 0.15em;">KARIO</p>
+        <p class="text-sm text-gray-400 leading-relaxed max-w-xs">
+          Clean everyday menswear. Simple style done properly.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <p class="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-4">Navigation</p>
+        <ul class="flex flex-col gap-3">
+          {[
+            { href: "/", label: "Home" },
+            { href: "/about", label: "About" },
+            { href: "/blog", label: "Blog" },
+            { href: "/shop", label: "Shop" },
+          ].map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-4">Contact</p>
+        <ul class="flex flex-col gap-3 text-sm text-gray-400">
+          <li>213 Gold Street, London</li>
+          <li>
+            <a
+              href="mailto:kariosupport@gmail.com"
+              class="hover:text-white transition-colors"
+            >
+              kariosupport@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="tel:+0200948538321" class="hover:text-white transition-colors">
+              020 0948 5383
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-gray-600">
+        &copy; {currentYear} KARIO. All rights reserved.
+      </p>
+      <p class="text-xs text-gray-600">Defined by Style</p>
+    </div>
+  </div>
+</footer>

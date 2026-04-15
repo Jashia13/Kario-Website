@@ -1,0 +1,89 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { products, categories } from "../data/products";
+---
+
+<Layout
+  title="Shop — KARIO"
+  description="Shop the KARIO collection. Clean everyday menswear — shirts, blazers, jeans, knitwear, and more."
+>
+  <!-- Page Header -->
+  <section class="bg-gray-900 text-white py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-xs font-semibold tracking-widest uppercase text-gray-500 mb-4">
+        The Collection
+      </p>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight">Shop</h1>
+    </div>
+  </section>
+
+  <!-- Filter + Products -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Filter bar -->
+      <div class="flex flex-wrap items-center gap-3 mb-12" id="filter-bar">
+        {categories.map((cat) => (
+          <button
+            data-category={cat}
+            class={`filter-btn text-xs font-semibold tracking-widest uppercase px-4 py-2 border transition-colors ${
+              cat === "All"
+                ? "bg-gray-900 text-white border-gray-900 active"
+                : "bg-white text-gray-600 border-gray-200 hover:border-gray-900 hover:text-gray-900"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- Product grid -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"
+        id="product-grid"
+      >
+        {products.map((product) => (
+          <div data-product-category={product.category} class="product-item">
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden text-center py-20">
+        <p class="text-sm text-gray-400">No products found in this category.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const productItems = document.querySelectorAll<HTMLElement>(".product-item");
+  const emptyState = document.getElementById("empty-state");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const category = btn.dataset.category;
+
+      // Update active state
+      filterBtns.forEach((b) => {
+        b.classList.remove("bg-gray-900", "text-white", "border-gray-900");
+        b.classList.add("bg-white", "text-gray-600", "border-gray-200");
+      });
+      btn.classList.add("bg-gray-900", "text-white", "border-gray-900");
+      btn.classList.remove("bg-white", "text-gray-600", "border-gray-200");
+
+      // Filter products
+      let visibleCount = 0;
+      productItems.forEach((item) => {
+        const itemCat = item.dataset.productCategory;
+        const show = category === "All" || itemCat === category;
+        item.style.display = show ? "" : "none";
+        if (show) visibleCount++;
+      });
+
+      emptyState?.classList.toggle("hidden", visibleCount > 0);
+    });
+  });
+</script>

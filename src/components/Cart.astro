@@ -1,0 +1,249 @@
+---
+// Cart drawer component — managed entirely via vanilla JS + localStorage
+---
+
+<!-- Cart overlay backdrop -->
+<div
+  id="cart-backdrop"
+  class="fixed inset-0 bg-black/40 z-40 hidden opacity-0 transition-opacity duration-300"
+  aria-hidden="true"
+></div>
+
+<!-- Cart drawer -->
+<aside
+  id="cart-drawer"
+  class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl"
+  aria-label="Shopping cart"
+  role="dialog"
+  aria-modal="true"
+>
+  <!-- Header -->
+  <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+    <h2 class="text-sm font-bold tracking-widest uppercase">Your Cart</h2>
+    <button
+      id="cart-close"
+      class="p-1 text-gray-400 hover:text-gray-900 transition-colors"
+      aria-label="Close cart"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Items -->
+  <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Empty state -->
+  <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center px-6 py-12 text-center hidden">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-gray-200 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+    </svg>
+    <p class="text-sm font-semibold text-gray-900 mb-1">Your cart is empty</p>
+    <p class="text-xs text-gray-400 mb-6">Add something from the shop to get started.</p>
+    <button
+      id="cart-continue"
+      class="text-xs font-semibold tracking-widest uppercase text-gray-900 underline underline-offset-4 hover:text-gray-500 transition-colors"
+    >
+      Continue Shopping
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div id="cart-footer" class="border-t border-gray-100 px-6 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <span class="text-sm text-gray-500">Subtotal</span>
+      <span id="cart-subtotal" class="text-sm font-bold text-gray-900">£0.00</span>
+    </div>
+    <p class="text-xs text-gray-400">Shipping and taxes calculated at checkout.</p>
+    <button
+      id="cart-checkout"
+      class="w-full bg-gray-900 text-white py-4 text-sm font-semibold tracking-widest uppercase hover:bg-gray-700 transition-colors"
+    >
+      Checkout
+    </button>
+    <button
+      id="cart-continue-footer"
+      class="w-full text-xs font-semibold tracking-widest uppercase text-gray-500 hover:text-gray-900 transition-colors py-1"
+    >
+      Continue Shopping
+    </button>
+  </div>
+</aside>
+
+<script>
+  // ─── Types ───────────────────────────────────────────────────────────────────
+  interface CartItem {
+    id: string;
+    name: string;
+    price: number;
+    salePrice?: number;
+    image: string;
+    quantity: number;
+  }
+
+  // ─── State ───────────────────────────────────────────────────────────────────
+  const STORAGE_KEY = "kario-cart";
+
+  function getCart(): CartItem[] {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCart(items: CartItem[]) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    renderCart();
+    updateBadge();
+  }
+
+  function addItem(product: Omit<CartItem, "quantity">) {
+    const cart = getCart();
+    const existing = cart.find((i) => i.id === product.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
+    saveCart(cart);
+    openCart();
+  }
+
+  function updateQty(id: string, delta: number) {
+    const cart = getCart();
+    const item = cart.find((i) => i.id === id);
+    if (!item) return;
+    item.quantity = Math.max(0, item.quantity + delta);
+    const updated = cart.filter((i) => i.quantity > 0);
+    saveCart(updated);
+  }
+
+  function removeItem(id: string) {
+    saveCart(getCart().filter((i) => i.id !== id));
+  }
+
+  function getEffectivePrice(item: CartItem) {
+    return item.salePrice ?? item.price;
+  }
+
+  // ─── Render ───────────────────────────────────────────────────────────────────
+  function renderCart() {
+    const cart = getCart();
+    const itemsEl = document.getElementById("cart-items")!;
+    const emptyEl = document.getElementById("cart-empty")!;
+    const footerEl = document.getElementById("cart-footer")!;
+    const subtotalEl = document.getElementById("cart-subtotal")!;
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = "";
+      emptyEl.classList.remove("hidden");
+      footerEl.classList.add("hidden");
+      return;
+    }
+
+    emptyEl.classList.add("hidden");
+    footerEl.classList.remove("hidden");
+
+    const subtotal = cart.reduce(
+      (sum, item) => sum + getEffectivePrice(item) * item.quantity,
+      0
+    );
+    subtotalEl.textContent = `£${subtotal.toFixed(2)}`;
+
+    itemsEl.innerHTML = cart
+      .map(
+        (item) => `
+      <div class="flex gap-4 py-5 border-b border-gray-100 last:border-0" data-id="${item.id}">
+        <div class="w-20 h-24 bg-gray-100 overflow-hidden flex-shrink-0">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex-1 flex flex-col gap-1.5">
+          <p class="text-xs font-semibold text-gray-900 leading-snug">${item.name}</p>
+          <p class="text-xs text-gray-500">£${getEffectivePrice(item).toFixed(2)}</p>
+          <div class="flex items-center gap-0 mt-auto border border-gray-200 w-fit">
+            <button class="qty-btn w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors text-base" data-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">−</button>
+            <span class="w-8 h-8 flex items-center justify-center text-xs font-semibold text-gray-900">${item.quantity}</span>
+            <button class="qty-btn w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors text-base" data-id="${item.id}" data-delta="1" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <button class="remove-btn self-start text-gray-300 hover:text-gray-700 transition-colors p-1" data-id="${item.id}" aria-label="Remove item">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    `
+      )
+      .join("");
+
+    // Bind qty and remove buttons
+    itemsEl.querySelectorAll<HTMLButtonElement>(".qty-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateQty(btn.dataset.id!, Number(btn.dataset.delta));
+      });
+    });
+    itemsEl.querySelectorAll<HTMLButtonElement>(".remove-btn").forEach((btn) => {
+      btn.addEventListener("click", () => removeItem(btn.dataset.id!));
+    });
+  }
+
+  // ─── Badge ────────────────────────────────────────────────────────────────────
+  function updateBadge() {
+    const count = getCart().reduce((sum, i) => sum + i.quantity, 0);
+    document.querySelectorAll<HTMLElement>(".cart-count").forEach((el) => {
+      el.textContent = String(count);
+      el.classList.toggle("hidden", count === 0);
+    });
+  }
+
+  // ─── Open / Close ─────────────────────────────────────────────────────────────
+  function openCart() {
+    const drawer = document.getElementById("cart-drawer")!;
+    const backdrop = document.getElementById("cart-backdrop")!;
+    renderCart();
+    backdrop.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      backdrop.classList.add("opacity-100");
+      drawer.classList.remove("translate-x-full");
+    });
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCart() {
+    const drawer = document.getElementById("cart-drawer")!;
+    const backdrop = document.getElementById("cart-backdrop")!;
+    backdrop.classList.remove("opacity-100");
+    drawer.classList.add("translate-x-full");
+    setTimeout(() => {
+      backdrop.classList.add("hidden");
+    }, 300);
+    document.body.style.overflow = "";
+  }
+
+  // ─── Init ─────────────────────────────────────────────────────────────────────
+  document.addEventListener("DOMContentLoaded", () => {
+    updateBadge();
+
+    document.getElementById("cart-close")?.addEventListener("click", closeCart);
+    document.getElementById("cart-backdrop")?.addEventListener("click", closeCart);
+    document.getElementById("cart-continue")?.addEventListener("click", closeCart);
+    document.getElementById("cart-continue-footer")?.addEventListener("click", closeCart);
+
+    document.getElementById("cart-checkout")?.addEventListener("click", () => {
+      window.location.href = "/checkout";
+    });
+
+    // Listen for add-to-cart events from ProductCard buttons
+    document.addEventListener("kario:add-to-cart", (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      addItem(detail);
+    });
+
+    // Open cart when nav cart icon is clicked
+    document.getElementById("nav-cart-btn")?.addEventListener("click", openCart);
+  });
+</script>

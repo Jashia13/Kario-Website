@@ -1,0 +1,98 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { blogPosts } from "../../data/blog";
+
+export async function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<Layout title={`${post.title} — KARIO Journal`} description={post.excerpt}>
+  <!-- Hero image -->
+  <div class="w-full aspect-[4/3] sm:aspect-[16/7] md:aspect-[21/9] overflow-hidden bg-gray-100">
+    <img
+      src={post.image}
+      alt={post.title}
+      class="w-full h-full object-cover object-center"
+    />
+  </div>
+
+  <!-- Back nav -->
+  <div class="max-w-6xl mx-auto px-6 pt-10">
+    <a
+      href="/blog"
+      class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-gray-500 hover:text-gray-900 transition-colors"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg>
+      Back to Journal
+    </a>
+  </div>
+
+  <!-- Article -->
+  <article class="max-w-6xl mx-auto px-6 py-14 md:py-20">
+    <div class="max-w-2xl">
+      <!-- Meta -->
+      <div class="flex items-center gap-3 text-xs text-gray-400 font-medium mb-6">
+        <time datetime={post.date}>{post.date}</time>
+        <span>&middot;</span>
+        <span>{post.readTime}</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-snug mb-6">
+        {post.title}
+      </h1>
+
+      <!-- Excerpt -->
+      <p class="text-base text-gray-500 leading-relaxed mb-10 pb-10 border-b border-gray-100">
+        {post.excerpt}
+      </p>
+
+      <!-- Body -->
+      <div
+        class="prose prose-gray max-w-none text-sm leading-relaxed text-gray-700"
+        set:html={post.content}
+      />
+    </div>
+  </article>
+
+  <!-- More posts -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-sm font-semibold tracking-widest uppercase text-gray-400 mb-6">
+        More from the Journal
+      </h2>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:text-gray-500 transition-colors"
+      >
+        View all posts
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prose h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111111;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose p {
+    margin-bottom: 1rem;
+    color: #4b5563;
+    line-height: 1.75;
+  }
+</style>

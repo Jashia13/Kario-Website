@@ -1,0 +1,2 @@
+# Redirect /login to home (no login page built yet)
+/login /  302

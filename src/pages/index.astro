@@ -1,0 +1,313 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { products } from "../data/products";
+
+const featuredProducts = products.slice(0, 3);
+
+const testimonials = [
+  {
+    quote: "Quality surprised me. The fit is genuinely clean.",
+    author: "Adam R.",
+  },
+  {
+    quote: "Fits spot on and stays comfortable all day. Exactly what I needed.",
+    author: "Daniel K.",
+  },
+  {
+    quote: "One of the few brands that actually gets the fit right. I keep coming back.",
+    author: "Ryan T.",
+  },
+  {
+    quote: "Feels premium without trying too hard. That's the point, isn't it.",
+    author: "Chris G.",
+  },
+];
+
+const whyChooseUs = [
+  {
+    title: "Built for Everyday Wear",
+    description:
+      "Pieces designed to be worn often, not saved for special occasions. Durable, comfortable, and made to last.",
+  },
+  {
+    title: "Clean Fits That Feel Effortless",
+    description:
+      "Cut for the modern man. Nothing oversized, nothing restrictive — just the right amount of structure.",
+  },
+  {
+    title: "Quality Without the Markup",
+    description:
+      "Good fabric and solid construction at a straightforward price. No inflated branding, just the product.",
+  },
+  {
+    title: "Simple Style That Stays Relevant",
+    description:
+      "We don't chase trends. Classic silhouettes and neutral palettes that keep working season after season.",
+  },
+];
+---
+
+<Layout
+  title="KARIO — Defined by Style"
+  description="Clean everyday menswear built for comfort, confidence, and simple style. Shop KARIO."
+>
+  <!-- Hero -->
+  <section class="relative bg-gray-900 text-white overflow-hidden min-h-[75vh] md:min-h-[85vh] flex items-center">
+    <!-- Background image -->
+    <div class="absolute inset-0">
+      <img
+        src="/images/hero/homepage.webp"
+        alt="KARIO — Defined by Style"
+        class="w-full h-full object-cover object-[60%_center] md:object-center"
+      />
+      <!-- Base dark wash so text is always readable on mobile -->
+      <div class="absolute inset-0 bg-gray-900/50 md:bg-transparent"></div>
+      <!-- Directional gradient: full-screen bottom-up on mobile, left-right on desktop -->
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/50 to-gray-900/20 md:bg-gradient-to-r md:from-gray-900/90 md:via-gray-900/60 md:to-gray-900/10"></div>
+    </div>
+    <!-- Content -->
+    <div class="relative max-w-6xl mx-auto px-6 py-16 sm:py-24 md:py-40 w-full">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold tracking-widest uppercase text-gray-300 mb-5 md:mb-6">
+          Menswear — London
+        </p>
+        <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold leading-none tracking-tight mb-5 md:mb-6">
+          Defined<br />by Style
+        </h1>
+        <p class="text-base md:text-xl text-gray-300 leading-relaxed mb-8 md:mb-10 max-w-lg">
+          Style should feel natural. Clean, well-made clothes you wear every day
+          and still feel like yourself in.
+        </p>
+        <div class="flex flex-wrap gap-3 md:gap-4">
+          <a
+            href="/shop"
+            class="inline-flex items-center gap-2 bg-white text-gray-900 px-6 md:px-7 py-3 md:py-3.5 text-sm font-semibold tracking-wide hover:bg-gray-100 transition-colors"
+          >
+            Shop the Collection
+          </a>
+          <a
+            href="/about"
+            class="inline-flex items-center gap-2 border border-gray-400 text-white px-6 md:px-7 py-3 md:py-3.5 text-sm font-semibold tracking-wide hover:border-white transition-colors"
+          >
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-xl mb-14">
+        <p class="text-xs font-semibold tracking-widest uppercase text-gray-400 mb-3">
+          Why KARIO
+        </p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+          Clothing that earns its place in your wardrobe
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {whyChooseUs.map((item) => (
+          <div class="flex flex-col gap-3">
+            <div class="w-8 h-0.5 bg-gray-900"></div>
+            <h3 class="text-sm font-bold text-gray-900 leading-snug">{item.title}</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+        <div>
+          <p class="text-xs font-semibold tracking-widest uppercase text-gray-400 mb-3">
+            New In
+          </p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+            Featured Products
+          </h2>
+        </div>
+        <a
+          href="/shop"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:text-gray-500 transition-colors tracking-wide"
+        >
+          View All
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+        {featuredProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Vision -->
+  <section class="py-24 bg-gray-900 text-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-xs font-semibold tracking-widest uppercase text-gray-500 mb-5">
+            Our Brand
+          </p>
+          <h2 class="text-3xl md:text-4xl font-bold leading-tight mb-6">
+            Simple style.<br />Done properly.
+          </h2>
+          <p class="text-gray-300 leading-relaxed mb-8 text-base">
+            We started with a single idea: style should feel easy. Not effortful. Not
+            expensive. Just right. KARIO exists to make clothing that works every day
+            — clean designs, honest fits, and pieces you can wear without thinking
+            twice.
+          </p>
+          <a
+            href="/about"
+            class="inline-flex items-center gap-2 border border-gray-600 text-white px-6 py-3 text-sm font-semibold tracking-wide hover:border-white transition-colors"
+          >
+            About KARIO
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {["Comfort", "Confidence", "Clean Fit", "Quality"].map((word) => (
+            <div class="bg-gray-800 p-8 flex items-center justify-center">
+              <span class="text-sm font-semibold tracking-widest uppercase text-gray-300">
+                {word}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-xl mb-14">
+        <p class="text-xs font-semibold tracking-widest uppercase text-gray-400 mb-3">
+          Customer Stories
+        </p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+          What people are saying
+        </h2>
+        <p class="text-sm text-gray-400 mt-3">
+          Sample testimonials for illustration purposes.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {testimonials.map((t) => (
+          <div class="bg-white p-6 flex flex-col gap-4 border border-gray-100">
+            <div class="flex gap-0.5">
+              {Array.from({ length: 5 }).map(() => (
+                <svg class="w-3.5 h-3.5 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="text-sm text-gray-700 leading-relaxed flex-1">"{t.quote}"</p>
+            <p class="text-xs font-semibold text-gray-400 tracking-widest uppercase">
+              {t.author}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+          <!-- Left: Info -->
+          <div>
+            <p class="text-xs font-semibold tracking-widest uppercase text-gray-400 mb-5">
+              Get in Touch
+            </p>
+            <h2 class="text-3xl font-bold text-gray-900 leading-tight mb-4">
+              Need help? We're here.
+            </h2>
+            <p class="text-sm text-gray-500 leading-relaxed mb-8">
+              Questions about sizing, orders, or anything else — reach out and
+              we'll get back to you promptly.
+            </p>
+            <ul class="flex flex-col gap-3 text-sm text-gray-600">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400 mt-0.5">&#9679;</span>
+                <span>213 Gold Street, London</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400 mt-0.5">&#9679;</span>
+                <a href="mailto:kariosupport@gmail.com" class="hover:text-gray-900 transition-colors">
+                  kariosupport@gmail.com
+                </a>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400 mt-0.5">&#9679;</span>
+                <a href="tel:+0200948538321" class="hover:text-gray-900 transition-colors">
+                  020 0948 5383
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Form -->
+          <form class="flex flex-col gap-4" action="#" method="POST">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                required
+                placeholder="Your name"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+              />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                required
+                placeholder="your@email.com"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+              />
+            </div>
+            <div>
+              <label for="contact-message" class="block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="How can we help?"
+                class="w-full border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors resize-none"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-gray-900 text-white py-3.5 text-sm font-semibold tracking-widest uppercase hover:bg-gray-700 transition-colors"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

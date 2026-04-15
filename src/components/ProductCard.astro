@@ -1,0 +1,84 @@
+---
+import type { Product } from "../data/products";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<article class="group flex flex-col">
+  <!-- Product image -->
+  <a href={`/shop/${product.id}`} class="relative aspect-[3/4] bg-gray-100 overflow-hidden mb-4 block">
+    {product.badge && (
+      <span class="absolute top-3 left-3 z-10 text-xs font-semibold tracking-widest uppercase bg-gray-900 text-white px-2.5 py-1">
+        {product.badge}
+      </span>
+    )}
+    <img
+      src={product.image}
+      alt={product.name}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
+  </a>
+
+  <!-- Info -->
+  <div class="flex flex-col gap-1.5">
+    <p class="text-xs text-gray-400 uppercase tracking-widest font-medium">{product.category}</p>
+    <h3 class="text-sm font-semibold text-gray-900 leading-snug">
+      <a href={`/shop/${product.id}`} class="hover:text-gray-500 transition-colors">{product.name}</a>
+    </h3>
+    <p class="text-xs text-gray-500 leading-relaxed line-clamp-2">{product.description}</p>
+    <div class="flex items-center gap-2 mt-1">
+      {product.salePrice ? (
+        <>
+          <span class="text-sm font-semibold text-gray-900">£{product.salePrice.toFixed(2)}</span>
+          <span class="text-sm text-gray-400 line-through">£{product.price.toFixed(2)}</span>
+        </>
+      ) : (
+        <span class="text-sm font-semibold text-gray-900">£{product.price.toFixed(2)}</span>
+      )}
+    </div>
+    <button
+      class="add-to-cart-btn mt-3 w-full text-xs font-semibold tracking-widest uppercase bg-gray-900 text-white py-3 px-4 hover:bg-gray-700 active:scale-95 transition-all duration-200"
+      data-id={product.id}
+      data-name={product.name}
+      data-price={product.price}
+      data-sale-price={product.salePrice ?? ""}
+      data-image={product.image}
+      aria-label={`Add ${product.name} to cart`}
+    >
+      Add to Cart
+    </button>
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".add-to-cart-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const salePrice = btn.dataset.salePrice;
+      document.dispatchEvent(
+        new CustomEvent("kario:add-to-cart", {
+          detail: {
+            id: btn.dataset.id,
+            name: btn.dataset.name,
+            price: Number(btn.dataset.price),
+            salePrice: salePrice ? Number(salePrice) : undefined,
+            image: btn.dataset.image,
+          },
+        })
+      );
+
+      // Brief feedback on the button
+      const original = btn.textContent;
+      btn.textContent = "Added ✓";
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+      }, 1200);
+    });
+  });
+</script>
